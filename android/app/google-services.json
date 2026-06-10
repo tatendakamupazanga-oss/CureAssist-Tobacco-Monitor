@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "203295733344",
+    "firebase_url": "https://tobacco-curing-monitor-default-rtdb.firebaseio.com",
+    "project_id": "tobacco-curing-monitor",
+    "storage_bucket": "tobacco-curing-monitor.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:203295733344:android:a2aff7f7dd175a8d193505",
+        "android_client_info": {
+          "package_name": "com.example.tobacco_monitor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPJ13v4CIftISXPOuygRqzcAnwzU-GhIA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:203295733344:android:ceb54f91607a27a3193505",
+        "android_client_info": {
+          "package_name": "com.tatenda.tobaccomonitor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPJ13v4CIftISXPOuygRqzcAnwzU-GhIA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
