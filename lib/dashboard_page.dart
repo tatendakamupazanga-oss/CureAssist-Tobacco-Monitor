@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_database/firebase_database.dart';
+import 'stage_theme.dart';
 
 class DashboardPage extends StatelessWidget {
   DashboardPage({super.key});
@@ -77,6 +78,10 @@ class DashboardPage extends StatelessWidget {
         final data =
             (snapshot.data! as DatabaseEvent).snapshot.value
                 as Map<dynamic, dynamic>;
+print("STAGE FROM FIREBASE = ${data['stage']}");
+String currentStage = data['stage'].toString();
+
+Color stageColor = getStageColor(currentStage);
 
         final temp =
             double.parse(data['temperature'].toString());
@@ -88,43 +93,162 @@ class DashboardPage extends StatelessWidget {
             temp > 40 ||
             humidity < 60 ||
             humidity > 80;
+return SingleChildScrollView(
+  padding: const EdgeInsets.all(16),
 
-        return SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              Card(
-                color: attention
-                    ? Colors.red.shade100
-                    : Colors.green.shade100,
-                child: ListTile(
-                  leading: Icon(
-                    attention
-                        ? Icons.warning
-                        : Icons.check_circle,
-                    color: attention
-                        ? Colors.red
-                        : Colors.green,
-                  ),
-                  title: Text(
-                    attention
-                        ? "Attention Required"
-                        : "System Healthy",
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
+  child: Column(
+    children: [
+
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            colors: [
+              Color(0xFF8B5E3C),
+              Color(0xFFD4A373),
+            ],
+          ),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: const Column(
+          children: [
+            Text(
+              "🌿 CureAssist",
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 34,
+                fontWeight: FontWeight.bold,
               ),
+            ),
+            SizedBox(height: 5),
+            Text(
+              "AI-Powered Tobacco Curing Monitor",
+              style: TextStyle(
+                color: Colors.white70,
+                fontSize: 16,
+              ),
+            ),
+         
+          ],
+        ),
+      ),
+    
+  
+  
+             Container(
+  width: double.infinity,
+ padding: const EdgeInsets.symmetric(
+  vertical: 20,
+  horizontal: 24,
+),
 
-              const SizedBox(height: 10),
+  decoration: BoxDecoration(
+    color: stageColor,
+    borderRadius: BorderRadius.circular(20),
+    boxShadow: [
+      BoxShadow(
+        color: stageColor.withOpacity(0.3),
+        blurRadius: 15,
+        offset: const Offset(0, 5),
+      ),
+    ],
+  ),
+
+  child: Column(
+    children: [
+      const Text(
+        "🌿 CURRENT CURING STAGE",
+        style: TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.bold,
+          letterSpacing: 1.5,
+        ),
+      ),
+
+      const SizedBox(height: 15),
+
+      Text(
+        data['stage'].toString().toUpperCase(),
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 46,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+const SizedBox(height: 10),
+Row(
+  mainAxisAlignment: MainAxisAlignment.center,
+  children: const [
+    Icon(
+      Icons.circle,
+      color: Colors.lightGreenAccent,
+      size: 12,
+    ),
+    SizedBox(width: 8),
+    Text(
+      "LIVE",
+      style: TextStyle(
+        color: Colors.white70,
+      ),
+    ),
+  ],
+),
+
+Text(
+  "System Active",
+  style: TextStyle(
+    color: Colors.white70,
+    fontSize: 14,
+  ),
+),
+
+Container(
+  padding: const EdgeInsets.symmetric(
+    horizontal: 16,
+    vertical: 8,
+  ),
+  decoration: BoxDecoration(
+    color: Colors.white.withOpacity(0.15),
+    borderRadius: BorderRadius.circular(30),
+  ),
+  child: Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(
+        attention
+            ? Icons.warning_amber_rounded
+            : Icons.check_circle,
+        color: Colors.white,
+        size: 18,
+      ),
+
+      const SizedBox(width: 8),
+
+      Text(
+        attention
+            ? "Attention Required"
+            : "System Healthy",
+        style: const TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    ],
+  ),
+),
+    ],
+  ),
+),   
+
+            const SizedBox(height: 10),
 
               GridView.count(
                 crossAxisCount: 2,
                 shrinkWrap: true,
                 physics:
                     const NeverScrollableScrollPhysics(),
-                childAspectRatio: 3.1,
+                childAspectRatio: 4.0,
                 children: [
                   metricCard(
                     "Temperature",
@@ -161,24 +285,6 @@ class DashboardPage extends StatelessWidget {
               ),
 
               const SizedBox(height: 10),
-
-              Card(
-                elevation: 5,
-                child: ListTile(
-                  leading: const Icon(
-                    Icons.eco,
-                    color: Colors.green,
-                  ),
-                  title: const Text("Current Stage"),
-                  subtitle: Text(
-                    data['stage'],
-                    style: const TextStyle(
-                      fontSize: 26,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
 
               const SizedBox(height: 10),
 
@@ -217,9 +323,9 @@ class DashboardPage extends StatelessWidget {
                   ),
                 ),
               ),
-            ],
-          ),
-        );
+         ],
+  ), 
+    );
       },
     );
   }

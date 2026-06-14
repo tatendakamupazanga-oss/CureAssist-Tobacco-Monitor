@@ -37,7 +37,7 @@ class _NavigationPageState extends State<NavigationPage> {
         currentIndex: selectedIndex,
         onTap: onItemTapped,
 
-        selectedItemColor: Colors.green,
+       selectedItemColor: const Color(0xFFBC6C25),
         unselectedItemColor: Colors.grey,
 
         type: BottomNavigationBarType.fixed,
